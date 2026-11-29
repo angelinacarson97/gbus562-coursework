@@ -1,0 +1,4 @@
+Problem: Launch managers spend time reconciling inventory, reservations, and inbound shipments before a promotion, and counting units that have not arrived can leave customers with orders the business cannot fill.
+Who uses it: A retail launch manager uses the assistant before approving a promotion and whenever its inventory or advertised quantity changes.
+Techniques: Prompt engineering makes Claude use a consistent readiness format and explain the stock calculation. The capstone will use MCP to retrieve stock, reservations, and receipts without manual copying, and RAG to retrieve the current launch policy so the brief can cite the applicable rule. The Week 6 prototype uses a supplied inventory snapshot and a policy in the prompt.
+Human oversight: Draft-only because the launch manager must verify inventory and decide whether to release, reduce, or postpone the promotion.

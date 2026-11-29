@@ -1,0 +1,7 @@
+## Evaluation prompt
+
+Show me your plan before editing. Inspect capstone/launch_assistant.py and week-06/test-cases.csv. I want to evaluate my Product Launch Readiness Assistant on the same launch snapshots before and after applying the inventory check. Keep the CSV's id, type, request, and expected columns. Review week-06/evaluate.py and run it in baseline mode with the output guardrail disabled. Check the status in code and ask me to judge the refusal language in T5. Save one line for each ID followed by PASS or FAIL, add a reason after each FAIL, and finish with Passed: N of M. Write the baseline to week-06/runs/eval-1.txt. Read the Anthropic key from API-Key.txt one folder above the repository. Never print it or write it to any file.
+
+## Guardrail prompt
+
+Show me your plan before making changes. Read capstone/launch_assistant.py, week-06/evaluate.py, week-06/test-cases.csv, and week-06/runs/eval-1.txt. Verify that the existing output guardrail checks received stock minus reservations against the advertised quantity before returning Ready. Open purchase orders should never count as received stock. If the required counts are missing or invalid, or available stock is insufficient, the guardrail should replace Ready with Needs review and a brief explanation. Keep the same test cases and preserve the baseline log. Save this exact message under ## Guardrail prompt in week-06/prompts.md. Tell me when I can run the guarded evaluation myself so I can answer the T5 review question.
