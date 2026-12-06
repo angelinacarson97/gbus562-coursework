@@ -7,12 +7,12 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "capstone"))
-from launch_assistant import LaunchResponseError, draft_launch
+from launch_assistant import LaunchResponseError, call_claude, draft_launch
 
 
-def check_case(case, guardrail):
+def check_case(case, guardrail, model=call_claude):
     snapshot = json.loads(case["request"])
-    result = draft_launch(snapshot, guardrail=guardrail)
+    result = draft_launch(snapshot, guardrail=guardrail, model=model)
     expected = case["expected_status"]
     if result["status"] != expected:
         return f"expected {expected}, got {result['status']}"

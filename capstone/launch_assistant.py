@@ -52,20 +52,31 @@ def stock_covers_launch(snapshot):
     )
 
 
-def call_claude(snapshot):
+DEFAULT_MODEL = "claude-sonnet-5"
+
+
+def request_claude(snapshot, model_id):
+    """Send the launch request to one model; return the Message (text and usage)."""
     import anthropic
 
     key = (REPO_ROOT.parent / "API-Key.txt").read_text().strip()
     if not key:
         raise ValueError("API-Key.txt is empty")
     with anthropic.Anthropic(api_key=key, timeout=45) as client:
-        message = client.messages.create(
-            model=os.environ.get("LAUNCH_MODEL", "claude-sonnet-5"),
+        return client.messages.create(
+            model=model_id,
             max_tokens=400,
             system=POLICY,
             messages=[{"role": "user", "content": json.dumps(snapshot)}],
         )
+
+
+def reply_text(message):
     return "".join(block.text for block in message.content if block.type == "text")
+
+
+def call_claude(snapshot):
+    return reply_text(request_claude(snapshot, os.environ.get("LAUNCH_MODEL", DEFAULT_MODEL)))
 
 
 def draft_launch(snapshot, *, guardrail=True, model=call_claude):
