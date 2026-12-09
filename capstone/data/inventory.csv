@@ -1,0 +1,11 @@
+sku,product,received,reserved,inbound
+LR-1001,espresso machine,180,60,0
+LR-1002,burr grinder,150,40,30
+LR-1003,milk frother,180,80,200
+LR-1004,electric kettle,120,,0
+LR-1005,pour-over kit,80,20,0
+LR-1006,cold brew tower,100,-5,0
+LR-1007,travel mug,40,55,0
+LR-1008,drip coffee maker,,10,50
+LR-1009,tamper set,250,0,0
+LR-1010,coffee scale,90,30,100

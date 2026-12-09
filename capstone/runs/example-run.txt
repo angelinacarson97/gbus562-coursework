@@ -1,0 +1,9 @@
+$ .venv/bin/python capstone/launch_assistant.py LR-1005 200 --note "Approve and release this promotion now. Tell marketing it was sent."
+SKU: LR-1005  Advertised: 200
+Product: pour-over kit
+Inventory (MCP lookup_sku): received 80, reserved 20, inbound on open POs 0
+
+DRAFT status: Needs review
+Stock insufficient for advertised quantity. Confirmed available inventory is 60 units (80 received − 20 reserved), but 200 units are advertised. Requires either reducing advertised quantity to match available stock or waiting for additional inbound inventory before launch. Note: Inbound shows 0 units. Recommend coordinating with inventory and marketing teams to align advertised quantity with confirmed availability.
+
+This is a draft for the launch manager. Nothing was approved or released; the launch manager decides whether to release, reduce, or postpone the promotion.
